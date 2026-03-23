@@ -1,0 +1,232 @@
+/* ========================================
+   HERO SECTION CSS
+   ======================================== */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Background Image Update */
+    background-image: url('../images/images/activity_soba_field_cleaned.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    /* Mobile friendly */
+}
+
+/* Overlay to improve text readability */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    /* Minimal overlay to keep photo clear */
+    /* backdrop-filter: blur(2px); Removed to keep image crisp */
+    z-index: 1;
+}
+
+/* Background decorative elements - Hidden to prioritize photo */
+.hero__bg-deco {
+    display: none;
+}
+
+/* Keep keyframes for reference or future use, but unused now */
+@keyframes hero-float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px, -20px) scale(1.05);
+    }
+}
+
+/* Content */
+.hero__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: var(--space-xl) var(--padding-x);
+    max-width: 900px;
+}
+
+.hero__catch {
+    font-family: var(--font-body);
+    /* Changed to extra bold sans-serif to match "VISION" style */
+    font-size: var(--fs-hero);
+    font-weight: var(--fw-black);
+    /* Extra bold (900) */
+    color: var(--color-navy);
+    line-height: 1.35;
+    margin-bottom: var(--space-md);
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.8);
+    /* Stronger glow for readability */
+}
+
+.hero .btn--outline {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    border-width: 2px;
+    border-color: var(--color-navy);
+    color: var(--color-navy);
+    font-weight: var(--fw-bold);
+}
+
+.hero .btn--outline:hover {
+    background: var(--color-navy);
+    color: #ffffff;
+}
+
+.hero__catch-accent {
+    color: var(--color-primary);
+    position: relative;
+    display: inline-block;
+}
+
+.hero__catch-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: var(--color-primary);
+    opacity: 0.2;
+    border-radius: 4px;
+}
+
+.hero__sub {
+    font-family: var(--font-body);
+    /* Standard sans-serif */
+    font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+    /* Reduced size as requested */
+    font-weight: var(--fw-medium);
+    color: #ffffff;
+    /* White text requested */
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.6);
+    /* Strong shadow for readability */
+    line-height: 1.8;
+    margin-bottom: var(--space-xl);
+    letter-spacing: 0.08em;
+}
+
+.hero__cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+/* Scroll indicator */
+.hero__scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hero__scroll-text {
+    font-family: var(--font-heading-en);
+    font-size: 0.7rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.15em;
+    color: var(--color-navy);
+    /* Changed from white to navy for contrast */
+    writing-mode: vertical-rl;
+}
+
+.hero__scroll-line {
+    width: 1px;
+    width: 1px;
+    height: 40px;
+    background: var(--color-navy);
+    /* Changed from white to navy */
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__scroll-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-primary);
+    animation: scroll-line 2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+    0% {
+        top: -100%;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+/* Leaf decoration SVG */
+.hero__leaf {
+    position: absolute;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.hero__leaf--1 {
+    top: 15%;
+    left: 5%;
+    width: 80px;
+    animation: leaf-sway 6s ease-in-out infinite;
+}
+
+.hero__leaf--2 {
+    bottom: 20%;
+    right: 8%;
+    width: 60px;
+    animation: leaf-sway 8s ease-in-out infinite reverse;
+}
+
+@keyframes leaf-sway {
+
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(8deg) translateY(-10px);
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 90vh;
+        padding-top: var(--header-height);
+    }
+
+    .hero__content {
+        padding: var(--space-lg) var(--padding-x);
+    }
+
+    .hero__cta-group {
+        flex-direction: column;
+    }
+
+    .hero__cta-group .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}

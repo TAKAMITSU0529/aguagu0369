@@ -1,0 +1,328 @@
+/* ========================================
+   BUSINESS SECTION CSS
+   ======================================== */
+
+.business {
+    background: var(--bg-white);
+}
+
+.business__intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--space-2xl);
+}
+
+.business__intro-text {
+    font-size: var(--fs-body);
+    color: var(--text-secondary);
+    line-height: 2;
+}
+
+.business__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+}
+
+.business__card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-smooth);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.business__card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.business__card-visual {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.business__card-visual--maintenance {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.business__card-visual--environment {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.business__card-visual--resource {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+}
+
+.business__card-icon {
+    font-size: 4rem;
+    position: relative;
+    z-index: 2;
+    /* Icon will be removed in HTML, but keeping style just in case */
+    display: none;
+}
+
+.business__card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.business__card:hover .business__card-img {
+    transform: scale(1.1);
+}
+
+.business__card-body {
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+}
+
+.business__card-tag {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    background: var(--bg-light-green);
+    color: var(--color-primary-dark);
+    font-size: 0.72rem;
+    font-weight: var(--fw-semibold);
+    border-radius: var(--radius-pill);
+    margin-bottom: var(--space-sm);
+    letter-spacing: 0.05em;
+}
+
+.business__card-title {
+    font-family: var(--font-heading-jp);
+    font-size: 1.15rem;
+    font-weight: var(--fw-bold);
+    color: var(--color-navy);
+    margin-bottom: var(--space-xs);
+    line-height: 1.5;
+}
+
+.business__card-desc {
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--space-md);
+}
+
+.business__card-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.business__card-service {
+    padding: 0.2rem 0.6rem;
+    background: var(--bg-main);
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .business__grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .business__card-visual {
+        height: 160px;
+    }
+}
+
+/* ========================================
+   HANROK SECTION CSS
+   ======================================== */
+
+.hanrok {
+    background: var(--color-hanrok-primary);
+    color: var(--text-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.hanrok::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(184, 148, 62, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(184, 148, 62, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hanrok .section-header__en {
+    color: var(--color-hanrok-gold);
+    font-family: var(--font-heading-en);
+}
+
+.hanrok .section-header__jp {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.hanrok__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+}
+
+.hanrok__text-block {
+    position: relative;
+    z-index: 2;
+}
+
+.hanrok__subtitle {
+    font-family: var(--font-heading-en);
+    font-size: 0.75rem;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.2em;
+    color: var(--color-hanrok-gold);
+    margin-bottom: var(--space-sm);
+    text-transform: uppercase;
+}
+
+.hanrok__title {
+    font-family: var(--font-heading-jp);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-bold);
+    line-height: 1.5;
+    margin-bottom: var(--space-md);
+}
+
+.hanrok__title-gold {
+    color: var(--color-hanrok-gold);
+}
+
+.hanrok__description {
+    font-size: var(--fs-body);
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--space-lg);
+}
+
+.hanrok__concept {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.hanrok__concept-item {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-hanrok-gold);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading-jp);
+    font-size: 0.9rem;
+    font-weight: var(--fw-semibold);
+    color: var(--color-hanrok-gold);
+    letter-spacing: 0.08em;
+}
+
+.hanrok__visual {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(135deg, #3a3a3a, #1a1a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hanrok__visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+
+.hanrok__visual:hover .hanrok__visual-img {
+    transform: scale(1.05);
+}
+
+.hanrok__chef {
+    margin-top: var(--space-2xl);
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(184, 148, 62, 0.15);
+}
+
+.hanrok__chef-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: var(--radius-circle);
+    background: linear-gradient(135deg, #555, #333);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    overflow: hidden;
+}
+
+.hanrok__chef-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hanrok__chef-info {
+    flex: 1;
+}
+
+.hanrok__chef-role {
+    font-size: 0.75rem;
+    color: var(--color-hanrok-gold);
+    letter-spacing: 0.1em;
+    font-weight: var(--fw-semibold);
+    margin-bottom: 0.2rem;
+}
+
+.hanrok__chef-name {
+    font-family: var(--font-heading-jp);
+    font-size: 1.2rem;
+    font-weight: var(--fw-bold);
+    margin-bottom: 0.5rem;
+}
+
+.hanrok__chef-bio {
+    font-size: var(--fs-small);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .hanrok__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .hanrok__visual {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .hanrok__concept {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hanrok__chef {
+        flex-direction: column;
+        text-align: center;
+    }
+}
